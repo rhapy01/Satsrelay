@@ -250,6 +250,20 @@ export async function projectTransactionBilling(project: Project, hash: string, 
   return { status: 'settled', chargeWei: charge.toString() } as const
 }
 
+export async function recordProjectActivity(project: Project, order: unknown, gasCost: bigint, hash: string, chainId: number) {
+  const input = order as Record<string, unknown>
+  if (typeof input.kind !== 'string' || !projectActions.includes(input.kind as typeof projectActions[number]) ||
+      !/^0x[0-9a-f]{64}$/i.test(hash) || gasCost <= 0n) return
+  const key = transactionKey(project, hash)
+  const recorded = await redis(['SET', key, projectGasCharge(gasCost).toString(), 'EX', 86400, 'NX'])
+  if (recorded !== 'OK') return
+  await redis(['SET', fundingSourceKey(project, hash), 'satsrelay', 'EX', 86400])
+  await redis(['LPUSH', activityKey(project), JSON.stringify({
+    hash, kind: input.kind, createdAt: Date.now(), sponsor: 'SatsRelay', chainId,
+  })])
+  await redis(['LTRIM', activityKey(project), 0, 99])
+}
+
 const policyKey = (project: Project) => `satsrelay:{${project.id}}:policy`
 const activityKey = (project: Project) => `satsrelay:{${project.id}}:activity`
 

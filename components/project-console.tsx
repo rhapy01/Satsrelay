@@ -163,7 +163,7 @@ export function ProjectConsole() {
           <div className="project-access-intro">
             <span><Wallet size={16} aria-hidden="true" /> Mezo Mainnet</span>
             <h1 id="console-title">Project console</h1>
-            <p>Set sponsorship rules and track your app’s sponsored transactions.</p>
+                <p>Manage your API keys and see transactions submitted by your app through SatsRelay.</p>
           </div>
           <form className="project-panel" onSubmit={open}>
             <div className="project-access-key"><KeyRound size={18} aria-hidden="true" /></div>
@@ -186,13 +186,13 @@ export function ProjectConsole() {
                 <a href="#console-overview">Overview</a>
                 <a href="#console-keys">API keys</a>
                 <a href="#console-activity">Activity</a>
-                <a href="#console-settings">Settings &amp; funding</a>
+                <a href="#console-settings">Project settings</a>
               </nav>
               <Link href="/docs">Developer documentation ↗</Link>
             </aside>
             <div className="console-main">
               <section className="project-heading" id="console-overview">
-                <div><p className="project-network">Mezo Mainnet</p><h1>{project.name ?? project.id}</h1></div>
+                <div><p className="project-network">SatsRelay project</p><h1>{project.name ?? project.id}</h1></div>
                 <button className="project-button" disabled={!!pending} onClick={refresh}><RefreshCw size={15} /> Refresh</button>
               </section>
               <div className="project-metrics">
@@ -203,8 +203,8 @@ export function ProjectConsole() {
               {feedback && <p className={`status-message ${feedback.error ? '' : 'status-success'}`} role={feedback.error ? 'alert' : 'status'}>{feedback.text}</p>}
               <div id="console-keys"><ProjectKeys key={project.id} /></div>
               <section className="project-panel project-activity" id="console-activity">
-                <h2>Recent sponsored activity</h2>
-                {overview.activity.length === 0 ? <p>Sponsored transactions will appear here after your app submits them.</p> : (
+                <h2>Recent app activity</h2>
+                {overview.activity.length === 0 ? <p>Transactions submitted by your app through SatsRelay will appear here.</p> : (
                   <div className="project-table-wrap"><table role="table" aria-label="Recent gas charges">
                     <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Action</th><th scope="col" role="columnheader">Submitted</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Gas cost</th><th scope="col" role="columnheader">Transaction</th></tr></thead>
                     <tbody role="rowgroup">{overview.activity.map((entry) => <tr role="row" key={entry.hash}>
@@ -220,8 +220,8 @@ export function ProjectConsole() {
               </section>
               <div className="project-settings" id="console-settings">
                 <form className="project-panel" onSubmit={save}>
-                  <h2>Sponsorship policy</h2>
-                  {!overview.projectPoliciesActive && <p>Project-specific controls are paused. Your settings are saved for later.</p>}
+                  <h2>Project sponsorship controls</h2>
+                  {!overview.projectPoliciesActive && <p>Project-level sponsorship controls are paused. These saved settings do not affect your SDK integration. SatsRelay pays the BTC network gas.</p>}
                   <fieldset disabled={!overview.projectPoliciesActive}>
                   <label className="project-toggle"><input type="checkbox" checked={enabled} onChange={(event) => setEnabled(event.target.checked)} /> Sponsor eligible actions</label>
                   <fieldset>
@@ -233,15 +233,17 @@ export function ProjectConsole() {
                   </fieldset>
                   <label className="field-label" htmlFor="project-cap">Maximum cost per action (BTC)</label>
                   <input id="project-cap" className="text-input" inputMode="decimal" value={cap} onChange={(event) => setCap(event.target.value)} required />
-                  <p className="project-help">Project limit {btc(overview.limits.maxGasCostWei)} BTC per action. SatsRelay pays for eligible actions.</p>
+                  <p className="project-help">Project limit {btc(overview.limits.maxGasCostWei)} BTC per action.{!overview.projectPoliciesActive && ' This limit is saved for later while project controls are paused.'}</p>
                   <button className="submit-button" disabled={!!pending || !dirty}>{pending === 'Saving' ? 'Saving…' : 'Save policy'}</button>
                   </fieldset>
                 </form>
                 <section className="project-panel project-funding">
-                  <h2>Funding</h2>
-                  <dl><dt>Project ID</dt><dd><code>{project.id}</code></dd><dt>Billing asset</dt><dd>BTC on Mezo</dd></dl>
-                  <p>SatsRelay covers eligible fees. New deposits are paused. You can still verify an earlier deposit.</p>
-                  <p>Existing project balance <strong>{btc(overview.balanceWei)} BTC</strong></p>
+                  <h2>Project funding is paused</h2>
+                  <p>You do not need to deposit BTC to use the SDK. SatsRelay pays Mezo network gas. On Mainnet, users pay the quoted service fee in a supported token.</p>
+                  <details className="project-legacy-funding">
+                    <summary>Previous project balance and deposits</summary>
+                    <dl><dt>Project ID</dt><dd><code>{project.id}</code></dd><dt>Previous balance</dt><dd>{btc(overview.balanceWei)} BTC</dd></dl>
+                    <p>New deposits are off. You can verify a deposit sent before funding was paused.</p>
                   {overview.funding ? (
                     <>
                       <fieldset disabled>
@@ -267,6 +269,7 @@ export function ProjectConsole() {
                       </form>
                     </>
                   ) : null}
+                  </details>
                 </section>
               </div>
             </div>

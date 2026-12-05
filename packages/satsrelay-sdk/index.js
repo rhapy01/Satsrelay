@@ -134,7 +134,7 @@ export function createSatsRelayClient({ apiKey, baseUrl = 'https://satsrelay.ver
     return result
   }
   return {
-    quote: (order, options) => request('quote', { order, userPays: options?.userPays }),
+    quote: (order, options) => request('quote', { order, userPays: options?.userPays ?? chainId !== 31611 }),
     submit: (signed) => request('submit', signed),
     quoteNftApprovalGas: (requestDetails) => request('quote-nft-approval-gas', requestDetails),
     sponsorHealth: () => request('sponsor-health', {}),

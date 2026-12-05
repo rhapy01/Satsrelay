@@ -1,5 +1,5 @@
 import { relayPrivateKey, relayQuoteSecret } from '@/lib/relay-credentials'
-import { canSponsor, debitProject, existingProjectTransaction, projectAllowsAction, projectFee, projectGasCharge, projectPoliciesActive, verifyProjectFee, withSponsorBroadcastLock, type Project } from '@/lib/project-sponsorship'
+import { canSponsor, debitProject, existingProjectTransaction, projectAllowsAction, projectFee, projectGasCharge, projectPoliciesActive, recordProjectActivity, verifyProjectFee, withSponsorBroadcastLock, type Project } from '@/lib/project-sponsorship'
 import { permitVaultAddress, vaultForwardData, vaultPermitData } from '@/lib/permit-vault'
 import { isPermitSwapOrder, permitSwapAddress, swapPermitData, usesTestnetMezoGateway } from '@/lib/permit-swap'
 import { createWalletClient, http, keccak256, type Chain } from 'viem'
@@ -48,7 +48,9 @@ export async function relayRequest(request: Request, project?: Project, testnet 
       const userGateway = () => permitSwap ? permitSwapAddress() : permitVaultAddress()
       const kind = (input.order as Record<string, unknown> | undefined)?.kind
       const quoteProject = async () => {
-        if (!project || (projectPoliciesActive && input.userPays === true) || !await canSponsor(project, kind, 1n, chain.id) ||
+        const testnetProjectQuote = testnet && input.userPays !== true
+        const mainnetProjectQuote = projectPoliciesActive && input.userPays === false
+        if (!project || (!testnetProjectQuote && !mainnetProjectQuote) || !await canSponsor(project, kind, 1n, chain.id) ||
             !(permitSwap ? (testnet ? (usesTestnetMezoGateway(input.order) || process.env.PROJECT_PERMIT_SWAP_TESTNET) : process.env.PROJECT_PERMIT_SWAP_MAINNET) : (testnet || process.env.PROJECT_PERMIT_VAULT_MAINNET))) return
         const gateway = await (permitSwap ? permitSwapAddress(true, testnet, usesTestnetMezoGateway(input.order)) : permitVaultAddress(true, testnet))
         const quote = await prepareProjectDefi(input.order, { gateway, sponsor: sponsor.address, testnet }, projectFee(proofKey, project, input.order))
@@ -58,9 +60,6 @@ export async function relayRequest(request: Request, project?: Project, testnet 
       if (!payer) throw new PaymentError(400, 'Connect a valid wallet.')
       const authorization = null
       const sponsored = await quoteProject()
-      if (project && !projectPoliciesActive && !sponsored) {
-        throw new PaymentError(409, 'SatsRelay sponsorship is unavailable for this action.')
-      }
       if (testnet && !sponsored) throw new PaymentError(409, 'Testnet sponsorship is unavailable for this swap.')
       const gateway = sponsored?.gateway ?? await userGateway()
       const { order, fee, expected, minimum } = sponsored?.quote ?? await prepareDefi(key, input.order, { gateway, sponsor: sponsor.address })
@@ -89,7 +88,7 @@ export async function relayRequest(request: Request, project?: Project, testnet 
     const details = input.payment as Record<string, unknown> | undefined
     const source = (input.order as Record<string, unknown> | undefined)?.source
     const wantsSponsorship = defi && (input.quote as Record<string, unknown> | undefined)?.mode === 'project'
-    if ((testnet || (project && defi && !projectPoliciesActive)) && !wantsSponsorship) {
+    if (testnet && !wantsSponsorship) {
       throw new PaymentError(409, 'Request a new SatsRelay-sponsored quote.')
     }
     if (wantsSponsorship && !project) throw new PaymentError(401, 'Project sponsorship requires a project API key.')
@@ -168,6 +167,8 @@ export async function relayRequest(request: Request, project?: Project, testnet 
         recent.push({ payer, time: now })
         try {
           const hash = await wallet.sendTransaction(transaction)
+          if (project && defi && !funded) await recordProjectActivity(project, input.order, billableCost, hash, chain.id)
+            .catch(() => console.error('[SatsRelay] Could not record project activity', project.id, hash))
           return Response.json({ hash }, { status: 202 })
         } catch (error) {
           holdLock()

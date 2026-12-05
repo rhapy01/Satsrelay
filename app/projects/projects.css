@@ -45,6 +45,9 @@
 
 .project-funding form, .project-wallets { margin-top: 16px; }
 .project-funding .project-button { margin-top: 9px; }
+.project-legacy-funding { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.project-legacy-funding summary { color: var(--muted); cursor: pointer; font-size: 13px; }
+.project-legacy-funding[open] summary { margin-bottom: 12px; }
 .project-deposit-check { border-top: 1px solid var(--line); padding-top: 16px; }
 .project-wallets { display: flex; flex-wrap: wrap; gap: 8px; }
 

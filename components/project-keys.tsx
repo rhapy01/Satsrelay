@@ -61,12 +61,12 @@ export function ProjectKeys() {
 
   return <section className="project-panel project-api-keys">
     <h2>API keys</h2>
-    <p>Generate a private key for your backend when you’re ready to integrate.</p>
+    <p>Create an API key for your server-side integration. Keep it secret; the full key is shown once.</p>
     <button className="project-button" type="button" onClick={() => void change()} disabled={busy || !keys || !!secret}>
       {busy ? 'Working…' : 'Generate API key'}
     </button>
     {secret && <div className="project-key-reveal">
-      <p>Save this key securely. It is shown once.</p>
+      <p>Save this API key securely. It is shown once.</p>
       <input className="text-input" aria-label="New API key" value={secret} readOnly onFocus={(event) => event.target.select()} />
       <button className="project-button" type="button" onClick={copy}>{copied ? 'Copied' : 'Copy key'}</button>
       <button className="project-button" type="button" onClick={() => setSecret('')}>Done</button>

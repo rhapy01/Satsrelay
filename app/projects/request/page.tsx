@@ -34,7 +34,7 @@ export default function CreateProjectPage() {
     <section className="project-access" aria-labelledby="request-title">
       <div className="project-access-intro">
         <h1 id="request-title">Create your project</h1>
-        <p>Choose a project handle and password. You’ll go straight to the console to manage sponsorship and create API keys when you need them.</p>
+        <p>Choose a project handle and password. You’ll go straight to the console to create API keys and track your app’s SatsRelay activity.</p>
       </div>
       <form className="project-panel project-request-form" onSubmit={submit}>
         <h2>Project account</h2>

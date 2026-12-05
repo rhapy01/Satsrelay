@@ -1,6 +1,6 @@
 # SatsRelay SDK
 
-Integrate sponsored Mezo swaps, MUSD savings deposits and withdrawals, and mUSDC lending deposits and withdrawals. The SatsRelay relayer pays BTC gas for eligible project API actions. Connect your wallet to the network selected for your client.
+Use the SatsRelay SDK to connect a Mezo app to BTC gas sponsorship. The user signs the action and pays the quoted service fee in a supported token; SatsRelay pays the underlying Mezo network fee in BTC. The SDK supports built-in DeFi actions and calls to app contracts on Mezo Mainnet and Testnet.
 
 ## Server
 
@@ -11,7 +11,7 @@ import { createSatsRelayClient } from '@satsrelay/sdk'
 
 const relay = createSatsRelayClient({ apiKey: process.env.SATSRELAY_PROJECT_KEY })
 // Call from your own authenticated server routes.
-const prepare = (order) => relay.quote(order)
+const prepare = (order) => relay.quote(order, { userPays: true })
 const submit = (signedOrder) => relay.submit(signedOrder)
 const check = (hash) => relay.status(hash)
 ```
@@ -37,17 +37,15 @@ Use `deposit` for MUSD → sMUSD, `withdraw` for sMUSD → MUSD, `lend` for mUSD
 
 Send JSON to `POST /api/v1/defi` with `Authorization: Bearer <project key>`. Supported bodies are `{ action: "quote", order }`, `{ action: "submit", ...signed }`, and `{ action: "status", hash }`. Submit returns HTTP 202 and a hash. Status returns `confirmed` when a successful receipt exists, `reverted` when the receipt records failure, or `unconfirmed` when no receipt is available. If a quote expires or fee coverage changes, request a fresh quote and have the user sign again.
 
-## Operator setup
+## Project keys and console
 
-Set `SATSRELAY_PROJECT_KEY_HASHES` on your SatsRelay server to a comma-separated list of SHA-256 hex digests of issued keys. Issue 32 random bytes encoded as base64url or hex and send the raw key privately to each project. Use `baseUrl` when targeting your own deployment. The hosted API allows 30 requests per minute per project, shared across its keys. Deploy Redis for a shared limit across server instances. A server without Redis uses a local limit only. For development use the existing local Mezo fork suite in `scripts/test-sponsored-payment.mjs`. The package uses the SatsRelay sponsor configured on the server. Deploy all instances sharing that sponsor with the same Redis backend so they coordinate broadcasts.
+Create a project at `/projects/request`, then generate its API key in the Project Console. The key authenticates SDK requests and is shown once. Keep it on your backend; do not send it to the browser. The console shows project activity and lets you revoke keys.
 
-## Project sponsorship
-
-A quote with `quote.mode === 'project'` and `quote.amount === '0'` is covered by SatsRelay. The hosted API returns an error when it cannot sponsor the request. Check transaction status using the same chain selection as the original quote.
+Per-project no-service-fee sponsorship controls, project billing, and new project deposits are paused. Do not ask a project to fund BTC. On Mainnet, request a user-paid quote with `userPays: true`: the user pays the quoted token fee and SatsRelay pays BTC gas. The Testnet built-in action flow uses SatsRelay’s test sponsor and does not require a project deposit.
 
 ## Mezo Testnet
 
-For basic pool swaps on chain 31611, pass `chainId: 31611` to the server client and the browser signing options. Pin `0xc0b19cdf713811eb8f494a3560a8768c99e1703a` for swaps involving MEZO and `0x589611af365490f0ec0028cc0fb6890a62104f50` for the other Testnet swaps. Use BTC, MEZO, MUSD, mUSDC, or mUSDT. For Testnet savings deposits and withdrawals, pin gateway `0xc4e974ecb63efc43866ea713e034f7ebd50e27cf`. Lending is available on Mainnet.
+For basic pool swaps on chain 31611, pass `chainId: 31611` to the server client and the browser signing options. Pin `0xc0b19cdf713811eb8f494a3560a8768c99e1703a` for swaps involving MEZO and `0x589611af365490f0ec0028cc0fb6890a62104f50` for the other Testnet swaps. Use BTC, MEZO, MUSD, mUSDC, or mUSDT. For Testnet savings deposits and withdrawals, pin gateway `0xc4e974ecb63efc43866ea713e034f7ebd50e27cf`. Lending is available on Mainnet. Testnet actions use test BTC and do not require project funding.
 
 ## Sponsor a call to your app contract
 
