@@ -1,0 +1,9 @@
+pmOnFail: ignore
+
+minimumReleaseAgeExclude:
+  - '@next/*'
+  - next
+
+overrides:
+  'ws@>=8.0.0 <8.23.0': 8.23.0
+  'zod@>=4.0.0 <4.6.6': 4.6.6

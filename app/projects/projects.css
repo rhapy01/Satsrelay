@@ -1,0 +1,139 @@
+.project-console { padding-bottom: 56px; }
+.project-console h1 { margin: 0; font-size: clamp(30px, 5vw, 52px); font-weight: 650; letter-spacing: -.055em; overflow-wrap: anywhere; }
+.project-nav, .project-nav a, .project-button, .project-check, .project-activity a { display: inline-flex; align-items: center; gap: 8px; }
+.project-nav { gap: 18px; }
+.project-nav a, .project-nav button, .project-button, .project-check { color: var(--text); font-size: 13px; }
+.project-nav button, .project-button, .project-check { cursor: pointer; }
+.project-button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--panel); }
+.project-access { min-height: 65vh; display: grid; place-items: center; }
+.project-access form { width: min(100%, 410px); }
+.project-access h1 { font-size: 34px; margin-top: 12px; }
+.project-access .submit-button { margin-top: 16px; }
+.project-access p { margin-bottom: 20px; }
+.project-accent { color: var(--lime); }
+.project-heading { display: flex; justify-content: space-between; gap: 24px; align-items: end; padding: 40px 0 24px; }
+.project-network { color: var(--lime); font-size: 13px; margin: 0 0 4px; }
+.project-metrics, .project-settings { display: grid; gap: 14px; margin-bottom: 14px; }
+.project-metrics { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.project-settings { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); }
+.project-panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; }
+.project-panel h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 14px; font-size: 16px; font-weight: 650; }
+.project-metrics h2 { color: #c5c6ba; font-size: 13px; }
+.project-panel strong { color: var(--text); display: block; font-size: clamp(17px,2.1vw,26px); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.project-panel small { font-size: 12px; color: var(--lime); }
+.project-panel p { color: #adafa2; font-size: 13px; line-height: 1.6; margin-top: 7px; }
+.project-panel fieldset { border: 0; padding: 0; margin: 14px 0 18px; }
+.project-panel legend { font-size: 13px; font-weight: 650; margin-bottom: 5px; }
+.project-option, .project-toggle { display: flex; gap: 9px; align-items: center; min-height: 32px; font-size: 13px; }
+.project-option input, .project-toggle input { accent-color: var(--lime); width: 16px; height: 16px; }
+.project-toggle { padding: 8px 12px; background: var(--panel2); border: 1px solid var(--line); border-radius: 7px; }
+.project-settings .submit-button { margin-top: 16px; }
+.project-funding dl { margin-top: 20px; display: grid; grid-template-columns: max-content minmax(0,1fr); gap: 10px 20px; font-size: 13px; }
+.project-funding dt { color: var(--muted); }
+.project-funding dd { margin: 0; overflow-wrap: anywhere; }
+.project-activity { margin-top: 14px; }
+.project-table-wrap { overflow: auto; }
+.project-activity table { border-collapse: collapse; width: 100%; min-width: 620px; }
+.project-activity :is(th,td) { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--line); font-size: 13px; }
+.project-activity th { color: #adafa2; font-weight: 600; }
+.project-activity a, .project-check { color: var(--lime); white-space: nowrap; }
+@media (max-width: 720px) {
+  .project-console { padding-inline: 18px; }
+  .project-metrics, .project-settings { grid-template-columns: minmax(0,1fr); }
+  .project-heading { padding-top: 26px; }
+}
+
+.project-funding form, .project-wallets { margin-top: 16px; }
+.project-funding .project-button { margin-top: 9px; }
+.project-deposit-check { border-top: 1px solid var(--line); padding-top: 16px; }
+.project-wallets { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.project-console.finance-shell { padding-bottom: 56px; }
+.finance-shell .project-access {
+  min-height: 0;
+  margin-block: clamp(32px,7vw,96px) 44px;
+  display: grid;
+  grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+.finance-shell .project-access form { width: 100%; }
+.project-access-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: clamp(22px,4.5vw,52px);
+  border-radius: 20px;
+  background: repeating-radial-gradient(circle at 102% -30%, transparent 0 24px, #b5e2a714 25px 26px, transparent 27px 37px), #142c23;
+  color: #f2f7ed;
+}
+.project-access-intro span { display: flex; align-items: center; gap: 8px; margin-bottom: 40px; color: #d8edca; font-size: 13px; }
+.project-access-intro p { margin: 12px 0 0; color: #c4d7c8; max-width: 34ch; font-size: 15px; line-height: 1.55; }
+.finance-shell .project-access-intro h1 { font-size: clamp(39px,6vw,77px); line-height: 1; }
+.project-access-key { display: grid; place-items: center; width: 39px; height: 39px; border-radius: 9px; background: #eaf1e6; color: #225e44; margin-bottom: 16px; }
+.finance-shell .project-access form h2 { font-size: 22px; letter-spacing: -.025em; margin-bottom: 22px; }
+.finance-shell .project-access form { border-radius: 20px; padding: clamp(22px,5vw,42px); box-shadow: 0 12px 35px #253b2d0c; }
+.finance-shell .project-access h1, .finance-shell .project-heading h1 { font-family: Georgia, serif; font-weight: 500; }
+.finance-shell .project-access h1 { font-size: clamp(30px,7vw,45px); }
+.finance-shell .project-panel { border-radius: 15px; }
+.finance-shell .project-panel :is(p,dt), .finance-shell .project-activity th { color: var(--muted); }
+.finance-shell .project-metrics h2 { color: var(--muted); }
+.finance-shell .project-button, .finance-shell .project-check { min-height: 40px; }
+.finance-shell .project-activity td { font-variant-numeric: tabular-nums; }
+@media (max-width: 660px) {
+  .finance-shell .project-access { grid-template-columns: minmax(0,1fr); }
+  .project-access-intro span { margin-bottom: 24px; }
+}
+
+@media (max-width: 720px) {
+  .project-activity table, .project-activity tbody { display: block; min-width: 0; }
+  .project-activity thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .project-activity tbody tr { display: block; border: 1px solid var(--line); border-radius: 9px; padding: 6px 12px; margin-top: 10px; }
+  .project-activity tbody td { display: grid; grid-template-columns: minmax(78px, .8fr) minmax(0, 1.2fr); gap: 8px; align-items: center; padding: 9px 0; overflow-wrap: anywhere; }
+  .project-activity tbody td::before { content: attr(data-label); color: var(--muted); font-size: 12px; }
+  .project-activity tbody td:last-child { border-bottom: 0; }
+  .project-activity td :is(a,button) { min-height: 44px; justify-self: start; }
+}
+
+.project-access-link { display: inline-flex; min-height: 44px; align-items: center; margin-top: 8px; color: var(--lime); font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.project-request-form .field-label:not(:first-child) { margin-top: 14px; }
+.project-request-form textarea.text-input { height: auto; min-height: 100px; padding-block: 10px; resize: vertical; }
+.project-reference { overflow-wrap: anywhere; }
+
+.project-api-keys > .project-button, .project-key-reveal { margin-top: 10px; }
+.project-key-reveal .project-button { margin: 8px 8px 0 0; }
+.project-api-keys li { display: flex; align-items: center; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-block: 6px; }
+.project-api-keys ul { margin-top: 14px; padding: 0; }
+.project-access form .text-input + .field-label { margin-top: 14px; }
+
+.project-migration { margin-top: 14px; font-size: 13px; }
+.project-migration summary { cursor: pointer; color: var(--lime); }
+
+.project-console.finance-shell {
+  --bg: #f7f8fa;
+  --panel: #fff;
+  --panel2: #f5f6f8;
+  --line: #dce1e7;
+  --text: #17212d;
+  --muted: #516070;
+}
+.console-dashboard { width: min(100%, 1000px); margin-inline: auto; padding-top: 22px; }
+.console-sidebar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 18px; border-bottom: 1px solid var(--line); margin-bottom: 25px; }
+.console-sidebar nav { display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.console-sidebar a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); padding-inline: 8px; font-size: 14px; }
+.console-sidebar a:hover { color: var(--text); text-decoration: underline; text-underline-offset: 4px; }
+.console-main > .project-heading { padding: 0 0 16px; align-items: center; }
+.finance-shell .console-main .project-heading h1 { font: 650 clamp(24px, 5vw, 32px)/1.2 system-ui, sans-serif; letter-spacing: -.035em; }
+.console-main .project-network { color: var(--muted); }
+.console-main :is(#console-keys,#console-activity,#console-settings) { scroll-margin-top: 24px; }
+.console-main .project-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.console-main .project-metrics .project-panel { border: 0; border-radius: 0; padding: 14px 16px; }
+.console-main .project-metrics .project-panel + .project-panel { border-left: 1px solid var(--line); }
+.console-main .project-metrics h2 { margin-bottom: 4px; }
+.console-main .project-activity { margin-bottom: 16px; }
+.console-main .project-settings { margin-top: 16px; }
+.finance-shell :is(.project-api-keys, .project-activity, .project-settings .project-panel) { border-radius: 10px; padding: 18px; }
+@media (max-width: 480px) {
+  .console-sidebar nav { gap: 0; }
+  .console-main .project-metrics .project-panel { padding: 10px 8px; }
+}
